@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CODE - CLASH V2.0 - Moon Knight </title> 
+        <link rel="icon" href="Images/code-calsh.png" type="image/png">
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+        <!--implementation du fichier CSS-->
+        <link rel="stylesheet" href="style.css">
+
+    </head>
+    <body>
+        <div class="cursor" id="cursor"></div>
+        <div class="cursor-dot" id="cursorDot"></div>
+        <div class="hiero-bg"></div>
+        <div class="noise"></div>
+        
+        <!-- NAV -->
+         <nav>
+            <div class="nav-brand">Code Clash</div>
+            <ul class="nav-links">
+                <li><a href="#about">Événement</a></li>
+                <li><a href="#club">Club</a></li>
+                <li><a href="#bureau">Bureau</a></li>
+                <li><a href="#committee">Comité</a></li>
+            </ul>
+         </nav>
+
+         <!-- HERO -->
+         <section id="hero">
+            <div class="particles" id="particles"></div>
+
+            <!-- Moon with crescent effect -->
+            <div class="moon"></div>
+            <div class="crescent-overlay"></div>
+
+            <!-- Pyramids SVG -->
+            <svg class="pyramids" viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="0,200 180,60 360,200" fill="#0a0804"/>
+                <polygon points="280,200 500,20 720,200" fill="#120f08"/>
+                <polygon points="620,200 800,50 980,200" fill="#0a0804"/>
+                <polygon points="900,200 1080,30 1260,200" fill="#120f08"/>
+                <polygon points="1150,200 1300,70 1440,200" fill="#0a0804"/>
+                <!-- Glow along pyramid tops -->
+                <line x1="180" y1="60" x2="180" y2="60" stroke="#c9a84c" stroke-width="2" opacity="0.3"/>
+                <circle cx="180" cy="60" r="3" fill="#c9a84c" opacity="0.4"/>
+                <circle cx="500" cy="20" r="4" fill="#c9a84c" opacity="0.5"/>
+                <circle cx="800" cy="50" r="3" fill="#c9a84c" opacity="0.4"/>
+                <circle cx="1080" cy="30" r="4" fill="#c9a84c" opacity="0.45"/>
+                <circle cx="1300" cy="70" r="3" fill="#c9a84c" opacity="0.35"/>
+            </svg>
+
+            <div class="hero-content">
+                <p class="eyebrow">ACM ENISo présente</p>
+                <h1 class="hero-title">Code Clash<span>V2.0</span></h1>
+                <div class="divider">
+                    <div class="divider-line"></div>
+                    <span class="ankh">☽</span>
+                    <div class="divider-line"></div>
+                </div>
+                <p class="hero-sub">Moon Knight Edition</p>
+                <p class="hero-date">Le 19 Avril 2026</p>
+            </div>
+            <div class="scroll-hint">
+                <span>Descendre</span>
+                <div class="scroll-line"></div>
+
+            </div>
+        </section>
+
+        <!--countdown-->
+        <p id="countdown">
+            <p class="section-title"></p>⟣ Compte à rebours ⟢</p>
+            <h2 class="countdown-label">Le temps s'ecoule...</h2>
+            <div class="countdown-grid">
+                <div class="countdown-item">
+                    <span class="countdown-num" id="days">--</span>
+                    <span class="countdown-unit">Jours</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-num" id="hours">--</span>
+                    <span class="countdown-unit">Heures</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-num" id="minutes">--</span>
+                    <span class="countdown-unit">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-num" id="seconds">--</span>
+                    <span class="countdown-unit">Secondes</span>
+                </div>
+            </div>
+            <div class="egypt-border"><div class="egypt-line">𓂀</div><div class="egypt-line"></div></div>
+        </section>
+
+        <!-- ABOUT EVENT -->
+        <section id="about">
+            <div class="about-inner">
+                <div class="about-glyphs">
+                    <div class="glyph-box">𓇳</div>
+                    <div class="glyph-label">Khonsou</div>
+                    <div class="glyph-label">Dieu de la lune</div>
+
+                </div>
+                <div class="about-text">
+                    <p class="section-title">⟣ L'Événement ⟢</p>
+                    <h2>Code Clash V2.0</h2>
+                    <p>Code clash revient dans sa deuxième édition , plus intense, plus mystérieux, plus épique.
+                        Sous l'égide de Moon Knight - gardien de la nuit et protecteur des voyageurs - 
+                        les meilleurs esprits de la programmation compétitive s'affrontent dans une arène digne des dieux.
+                    </p>
+                    <p>
+                        Résous des problèmes algorithmiques complexes prouve ta maîtrisedu code et inscris
+                        ton nom dans les annales de l'ENISo. Que le meilleur programmeur triomphe.
+                    </p>
+                    <div class="event-details">
+                        <div class class="detail-row">
+                            <span class="detail-icon">📅</span>
+                            <span class="detail-key">Date:</span>
+                            <span class="detail-val">19 Avril 2026</span>
+                        </div>
+                        <div class class="detail-row">
+                            <span class="detail-icon">📍</span>
+                            <span class="detail-key">Lieu:</span>
+                            <span class="detail-val">ENISo - Sousse, Tunisie</span>
+
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-icon">⚔️</span>
+                            <span class="detail-key">Type</span>
+                            <span class="detail-val">Compétition de programmation Externe</span>
+                        </div>
+
+                        <div class="detail-row">
+                            <span class="detail-icon">🌙</span>
+                            <span class="detail-key">Thème</span>
+                            <span class="detail-val">Moon Knight - 2ème Édition</span>
+                        </div>
+                    </div>    
+
+
+                </div>
+            </div>
+
+        </section>
+        
+        <!-- CLUB-->
+         
+    </body>
+</html>
