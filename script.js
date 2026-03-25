@@ -50,30 +50,32 @@ setInterval(updateCountdown, 1000);
 
 // Bureau members — PLACEHOLDER DATA (à remplacer)
 const bureau = [
-  { name: 'Nom Prénom', role: 'Président(e)', emoji: '👑' },
-  { name: 'Nom Prénom', role: 'Vice-Président(e)', emoji: '⚔️' },
-  { name: 'Nom Prénom', role: 'Secrétaire Général(e)', emoji: '📜' },
-  { name: 'Nom Prénom', role: 'Trésorier(ère)', emoji: '🏺' },
-  { name: 'Nom Prénom', role: 'Resp. Technique', emoji: '💻' },
-  { name: 'Nom Prénom', role: 'Resp. Communication', emoji: '📣' },
-  { name: 'Nom Prénom', role: 'Resp. Formation', emoji: '📚' },
-  { name: 'Nom Prénom', role: 'Resp. Relations Ext.', emoji: '🤝' },
+  { name: 'Dhia Elhack Nsibi', role: 'Président', image:'Images/Dhia.jpg' },
+  { name: 'Khaled Becha', role: 'Responsable Formation', image:'Images/Khaled.jpg' },
+  { name: 'Faten Landolsi', role: 'Secrétaire Générale', image:'Images/Faten.jpg' },
+  { name: 'Mohamed Hedi Boussofara', role: 'Trésorier', image:'Images/Hedi.jpg' },
+  { name: 'Mohamed Ali Jaziri', role: 'Responsable Projet', Image:'Images/Jaz.jpg' },
+  { name: 'Mohamed Slim Issa', role: 'Responsable Ressources Humaines', image:'Images/Slayem.jpg' },
+  { name: 'Mouadh Chagra', role: 'Responsable Média', emoji: '📚' },
+  { name: 'Marwa Khorcheni', role: 'Responsable Qualité.', Image:'Images/Marwa.jpg' },
+  { name: 'Ayoub Gaaloul', role: 'Responsable Quaité', image:'Images/Ayoub.jpg' },
 ];
 
 const committee = [
-  { name: 'Nom Prénom', role: 'Chef de Projet', emoji: '🌙' },
-  { name: 'Nom Prénom', role: 'Coord. Logistique', emoji: '🗺️' },
-  { name: 'Nom Prénom', role: 'Design & Visuel', emoji: '🎨' },
-  { name: 'Nom Prénom', role: 'Développeur Web', emoji: '🖥️' },
-  { name: 'Nom Prénom', role: 'Relations Sponsors', emoji: '🤝' },
-  { name: 'Nom Prénom', role: 'Problèmes & Jury', emoji: '⚖️' },
+  { name: 'Mohamed Slim Issa ', role: 'Coordinateur', image:'Images/Slim.jpg' },
+  { name: 'Issra Mrabet', role: 'Responsable Média', emoji: '🗺️' },
+  { name: 'Anis Boubaker', role: 'Responsable Jour-J', Image:'Images/Anis.jpg' },
+  { name: 'Imen Hammouda', role: 'Responsable Presse', image:'Images/Imen.jpg' },
+  { name: 'Mohamed Hedi Boussofara', role: 'Trésorier', image:'Images/Hedi.jpg' },
+  { name: 'Zayneb Hcine', role: 'Responsable Sponsoring', image:'Images/Zayneb.jpg' },
+  { name: 'Ahmed Dhia BHM', role: 'Responsable Logistique', Image:'Images/Bhm.jpg' },
 ];
 
 function renderCards(data, containerId) {
   const el = document.getElementById(containerId);
   el.innerHTML = data.map(m => `
     <div class="member-card">
-      <div class="member-avatar">${m.emoji}</div>
+      <div class="member-avatar">${m.image}</div>
       <div class="member-name">${m.name}</div>
       <div class="member-role">${m.role}</div>
     </div>
