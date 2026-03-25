@@ -1,12 +1,18 @@
+// Cursor
 const cursor = document.getElementById('cursor');
 const dot = document.getElementById('cursorDot');
 let mx = 0, my = 0, cx = 0, cy = 0;
-document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.left = mx+'px'; dot.style.top = my+'px'; });
+document.addEventListener('mousemove', e => {
+  mx = e.clientX;
+  my = e.clientY;
+  dot.style.left = mx + 'px';
+  dot.style.top = my + 'px';
+});
 function animCursor() {
   cx += (mx - cx) * 0.12;
   cy += (my - cy) * 0.12;
-  cursor.style.left = cx+'px';
-  cursor.style.top = cy+'px';
+  cursor.style.left = cx + 'px';
+  cursor.style.top = cy + 'px';
   requestAnimationFrame(animCursor);
 }
 animCursor();
@@ -40,46 +46,52 @@ function updateCountdown() {
   const h = Math.floor((diff % 86400000) / 3600000);
   const m = Math.floor((diff % 3600000) / 60000);
   const s = Math.floor((diff % 60000) / 1000);
-  document.getElementById('days').textContent = String(d).padStart(2,'0');
-  document.getElementById('hours').textContent = String(h).padStart(2,'0');
-  document.getElementById('minutes').textContent = String(m).padStart(2,'0');
-  document.getElementById('seconds').textContent = String(s).padStart(2,'0');
+  document.getElementById('days').textContent = String(d).padStart(2, '0');
+  document.getElementById('hours').textContent = String(h).padStart(2, '0');
+  document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+  document.getElementById('seconds').textContent = String(s).padStart(2, '0');
 }
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// Bureau members — PLACEHOLDER DATA (à remplacer)
+// Bureau members
 const bureau = [
-  { name: 'Dhia Elhack Nsibi', role: 'Président', image:'Images/Dhia.jpg' },
-  { name: 'Khaled Becha', role: 'Responsable Formation', image:'Images/Khaled.jpg' },
-  { name: 'Faten Landolsi', role: 'Secrétaire Générale', image:'Images/Faten.jpg' },
-  { name: 'Mohamed Hedi Boussofara', role: 'Trésorier', image:'Images/Hedi.jpg' },
-  { name: 'Mohamed Ali Jaziri', role: 'Responsable Projet', Image:'Images/Jaz.jpg' },
-  { name: 'Mohamed Slim Issa', role: 'Responsable Ressources Humaines', image:'Images/Slayem.jpg' },
-  { name: 'Mouadh Chagra', role: 'Responsable Média', emoji: '📚' },
-  { name: 'Marwa Khorcheni', role: 'Responsable Qualité.', Image:'Images/Marwa.jpg' },
-  { name: 'Ayoub Gaaloul', role: 'Responsable Quaité', image:'Images/Ayoub.jpg' },
+  { name: 'Dhia Elhack Nsibi',       role: 'Président',                      image: 'Images/Dhia.jpg' },
+  { name: 'Khaled Becha',             role: 'Responsable Formation',           image: 'Images/Khaled.jpg' },
+  { name: 'Faten Landolsi',           role: 'Secrétaire Générale',             image: 'Images/Faten.jpg' },
+  { name: 'Mohamed Hedi Boussofara',  role: 'Trésorier',                       image: 'Images/Hedi.jpg' },
+  { name: 'Mohamed Ali Jaziri',       role: 'Responsable Projet',              image: 'Images/Jaz.jpg' },
+  { name: 'Mohamed Slim Issa',        role: 'Responsable Ressources Humaines', image: 'Images/Slayem.jpg' },
+  { name: 'Mouadh Chagra',            role: 'Responsable Média',               emoji: '📣' },
+  { name: 'Marwa Khorcheni',          role: 'Responsable Qualité',             image: 'Images/Marwa.jpg' },
+  { name: 'Ayoub Gaaloul',            role: 'Responsable Qualité',             image: 'Images/gaaloul.jpg' },
 ];
 
 const committee = [
-  { name: 'Mohamed Slim Issa ', role: 'Coordinateur', image:'Images/Slim.jpg' },
-  { name: 'Issra Mrabet', role: 'Responsable Média', emoji: '🗺️' },
-  { name: 'Anis Boubaker', role: 'Responsable Jour-J', Image:'Images/Anis.jpg' },
-  { name: 'Imen Hammouda', role: 'Responsable Presse', image:'Images/Imen.jpg' },
-  { name: 'Mohamed Hedi Boussofara', role: 'Trésorier', image:'Images/Hedi.jpg' },
-  { name: 'Zayneb Hcine', role: 'Responsable Sponsoring', image:'Images/Zayneb.jpg' },
-  { name: 'Ahmed Dhia BHM', role: 'Responsable Logistique', Image:'Images/Bhm.jpg' },
+  { name: 'Mohamed Slim Issa',        role: 'Coordinateur',           image: 'Images/Slim.jpg' },
+  { name: 'Issra Mrabet',             role: 'Responsable Média',      image: 'Images/issra.jpg' },
+  { name: 'Anis Boubaker',            role: 'Responsable Jour-J',     image: 'Images/Anis.jpg' },
+  { name: 'Imen Hammouda',            role: 'Responsable Presse',     image: 'Images/Imen.jpg' },
+  { name: 'Mohamed Hedi Boussofara',  role: 'Trésorier',              image: 'Images/Hedi.jpg' },
+  { name: 'Zayneb Hcine',             role: 'Responsable Sponsoring', image: 'Images/Zayneb.jpg' },
+  { name: 'Ahmed Dhia BHM',           role: 'Responsable Logistique', image: 'Images/Bhm.jpg' },
 ];
 
+// FIX: afficher une vraie <img> si image disponible, sinon l'emoji en fallback
 function renderCards(data, containerId) {
   const el = document.getElementById(containerId);
-  el.innerHTML = data.map(m => `
-    <div class="member-card">
-      <div class="member-avatar">${m.image}</div>
-      <div class="member-name">${m.name}</div>
-      <div class="member-role">${m.role}</div>
-    </div>
-  `).join('');
+  el.innerHTML = data.map(m => {
+    const avatarContent = m.image
+      ? `<img src="${m.image}" alt="${m.name}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`
+      : `<span>${m.emoji || '👤'}</span>`;
+    return `
+      <div class="member-card">
+        <div class="member-avatar">${avatarContent}</div>
+        <div class="member-name">${m.name}</div>
+        <div class="member-role">${m.role}</div>
+      </div>
+    `;
+  }).join('');
 }
 
 renderCards(bureau, 'bureau-cards');

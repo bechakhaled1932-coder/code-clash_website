@@ -3,21 +3,19 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>CODE - CLASH V2.0 - Moon Knight </title> 
+        <title>CODE - CLASH V2.0 - Moon Knight</title>
         <link rel="icon" href="Images/code-calsh.png" type="image/png">
         <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-        <!--implementation du fichier CSS-->
         <link rel="stylesheet" href="style.css">
-
     </head>
     <body>
         <div class="cursor" id="cursor"></div>
         <div class="cursor-dot" id="cursorDot"></div>
         <div class="hiero-bg"></div>
         <div class="noise"></div>
-        
+
         <!-- NAV -->
-         <nav>
+        <nav>
             <div class="nav-brand">Code Clash</div>
             <ul class="nav-links">
                 <li><a href="#about">Événement</a></li>
@@ -25,32 +23,25 @@
                 <li><a href="#bureau">Bureau</a></li>
                 <li><a href="#committee">Comité</a></li>
             </ul>
-         </nav>
+        </nav>
 
-         <!-- HERO -->
-         <section id="hero">
+        <!-- HERO -->
+        <section id="hero">
             <div class="particles" id="particles"></div>
-
-            <!-- Moon with crescent effect -->
             <div class="moon"></div>
             <div class="crescent-overlay"></div>
-
-            <!-- Pyramids SVG -->
             <svg class="pyramids" viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
                 <polygon points="0,200 180,60 360,200" fill="#0a0804"/>
                 <polygon points="280,200 500,20 720,200" fill="#120f08"/>
                 <polygon points="620,200 800,50 980,200" fill="#0a0804"/>
                 <polygon points="900,200 1080,30 1260,200" fill="#120f08"/>
                 <polygon points="1150,200 1300,70 1440,200" fill="#0a0804"/>
-                <!-- Glow along pyramid tops -->
-                <line x1="180" y1="60" x2="180" y2="60" stroke="#c9a84c" stroke-width="2" opacity="0.3"/>
                 <circle cx="180" cy="60" r="3" fill="#c9a84c" opacity="0.4"/>
                 <circle cx="500" cy="20" r="4" fill="#c9a84c" opacity="0.5"/>
                 <circle cx="800" cy="50" r="3" fill="#c9a84c" opacity="0.4"/>
                 <circle cx="1080" cy="30" r="4" fill="#c9a84c" opacity="0.45"/>
                 <circle cx="1300" cy="70" r="3" fill="#c9a84c" opacity="0.35"/>
             </svg>
-
             <div class="hero-content">
                 <p class="eyebrow">ACM ENISo présente</p>
                 <h1 class="hero-title">Code Clash<span>V2.0</span></h1>
@@ -65,14 +56,14 @@
             <div class="scroll-hint">
                 <span>Descendre</span>
                 <div class="scroll-line"></div>
-
             </div>
         </section>
 
-        <!--countdown-->
-        <p id="countdown">
-            <p class="section-title"></p>⟣ Compte à rebours ⟢</p>
-            <h2 class="countdown-label">Le temps s'ecoule...</h2>
+        <!-- COUNTDOWN -->
+        <!-- FIX: était <p id="countdown"> avec balises mal fermées -->
+        <section id="countdown">
+            <p class="section-title">⟣ Compte à rebours ⟢</p>
+            <h2 class="countdown-label">Le temps s'écoule…</h2>
             <div class="countdown-grid">
                 <div class="countdown-item">
                     <span class="countdown-num" id="days">--</span>
@@ -91,83 +82,84 @@
                     <span class="countdown-unit">Secondes</span>
                 </div>
             </div>
-            <div class="egypt-border"><div class="egypt-line">𓂀</div><div class="egypt-line"></div></div>
+            <div class="egypt-border">
+                <div class="egypt-line"></div>
+                𓂀
+                <div class="egypt-line"></div>
+            </div>
         </section>
 
         <!-- ABOUT EVENT -->
         <section id="about">
             <div class="about-inner">
-                <div class="about-glyphs">
+                <!-- FIX: about-glyphs → about-glyph pour matcher le CSS -->
+                <div class="about-glyph">
                     <div class="glyph-box">𓇳</div>
                     <div class="glyph-label">Khonsou</div>
                     <div class="glyph-label">Dieu de la lune</div>
-
                 </div>
                 <div class="about-text">
                     <p class="section-title">⟣ L'Événement ⟢</p>
                     <h2>Code Clash V2.0</h2>
-                    <p>Code clash revient dans sa deuxième édition , plus intense, plus mystérieux, plus épique.
-                        Sous l'égide de Moon Knight - gardien de la nuit et protecteur des voyageurs - 
+                    <p>Code Clash revient dans sa deuxième édition, plus intense, plus mystérieux, plus épique.
+                        Sous l'égide de Moon Knight — gardien de la nuit et protecteur des voyageurs —
                         les meilleurs esprits de la programmation compétitive s'affrontent dans une arène digne des dieux.
                     </p>
                     <p>
-                        Résous des problèmes algorithmiques complexes prouve ta maîtrisedu code et inscris
+                        Résous des problèmes algorithmiques complexes, prouve ta maîtrise du code et inscris
                         ton nom dans les annales de l'ENISo. Que le meilleur programmeur triomphe.
                     </p>
                     <div class="event-details">
-                        <div class class="detail-row">
+                        <!-- FIX: "div class class=" → "div class=" -->
+                        <div class="detail-row">
                             <span class="detail-icon">📅</span>
-                            <span class="detail-key">Date:</span>
+                            <span class="detail-key">Date</span>
                             <span class="detail-val">19 Avril 2026</span>
                         </div>
-                        <div class class="detail-row">
+                        <div class="detail-row">
                             <span class="detail-icon">📍</span>
-                            <span class="detail-key">Lieu:</span>
-                            <span class="detail-val">ENISo - Sousse, Tunisie</span>
-
+                            <span class="detail-key">Lieu</span>
+                            <span class="detail-val">ENISo — Sousse, Tunisie</span>
                         </div>
                         <div class="detail-row">
                             <span class="detail-icon">⚔️</span>
                             <span class="detail-key">Type</span>
-                            <span class="detail-val">Compétition de programmation Externe</span>
+                            <span class="detail-val">Compétition de Programmation Externe</span>
                         </div>
-
                         <div class="detail-row">
                             <span class="detail-icon">🌙</span>
                             <span class="detail-key">Thème</span>
-                            <span class="detail-val">Moon Knight - 2ème Édition</span>
+                            <span class="detail-val">Moon Knight — 2ème Édition</span>
                         </div>
-                    </div>    
-
-
+                    </div>
                 </div>
             </div>
-
         </section>
-        
-        <!-- CLUB-->
-         <section id="club">
+
+        <!-- CLUB -->
+        <section id="club">
             <div class="club-inner">
                 <div class="egypt-border">
                     <div class="egypt-line"></div>
                     𓅓
                     <div class="egypt-line"></div>
                 </div>
-                <div class="club-logo-box"><img src="Images/acm.jpg" alt="Logo ACM"></div>
+                <div class="club-logo-box">
+                    <img src="Images/acm.jpg" alt="Logo ACM">
+                </div>
                 <p class="section-title">⟣ Notre Club ⟢</p>
                 <h2>ACM ENISo</h2>
-                <p class="club-tagline">Association of Coding Masters </p>
+                <p class="club-tagline">Association of Coding Masters</p>
                 <p>
-                    Le club ACM ENISo est la communauté de référence pour les passionnés d'informatique 
-                    à l'École Nationale d'Ingénieurs de Sousse. Affilié à l'ACM international, notre club 
-                    rassemble des étudiants qui partagent une passion commune : résoudre des problèmes 
+                    Le club ACM ENISo est la communauté de référence pour les passionnés d'informatique
+                    à l'École Nationale d'Ingénieurs de Sousse. Affilié à l'ACM international, notre club
+                    rassemble des étudiants qui partagent une passion commune : résoudre des problèmes
                     complexes, explorer les frontières de l'algorithmique, et pousser les limites du code.
-
                 </p>
                 <br>
                 <p>
-                     À travers des ateliers, des formations, et des compétitions comme Code Clash, 
-                    nous façonnons la prochaine génération d'ingénieurs brillants, capables de 
+                    À travers des ateliers, des formations, et des compétitions comme Code Clash,
+                    nous façonnons la prochaine génération d'ingénieurs brillants, capables de
                     conquérir les plus grands défis technologiques.
                 </p>
                 <div class="egypt-border" style="margin-top: 3rem;">
@@ -176,29 +168,37 @@
                     <div class="egypt-line"></div>
                 </div>
             </div>
-         </section>
+        </section>
 
+        <!-- BUREAU EXÉCUTIF -->
+        <section id="bureau">
+            <div class="section-header">
+                <p class="section-title">⟣ Garde Royale ⟢</p>
+                <h2>Bureau Exécutif 2025–2026</h2>
+            </div>
+            <!-- FIX: "div class class=" → "div class=" -->
+            <div class="cards-grid" id="bureau-cards"></div>
+        </section>
 
-            <!-- BUREAU EXÉCUTIF -->
-             <section id="bureau">
-                <div class="section-header">
-                    <p class="section-title">⟣ Garde Royale ⟢</p>
-                    <h2>Bureau Exécutif 2025-2026</h2>
-                </div>
-                <div class class="cards-grid" id="bureau-cards"> 
-                    <!-- Les cartes des membres du bureau seront générées ici par JavaScript -->
-                </div>
-             </section>
+        <!-- COMITÉ -->
+        <section id="committee">
+            <div class="section-header">
+                <p class="section-title">⟣ Les Architectes ⟢</p>
+                <h2>Comité d'Organisation</h2>
+            </div>
+            <div class="cards-grid" id="committee-cards"></div>
+        </section>
 
-             <!-- COMITÉ -->
-              <section id="committee">
-                <div class="section-header">
-                    <p class="section-title">⟣ Les Architectes ⟢</p>
-                    <h2>Comité d'organisation</h2>
-                </div>
-                <div class="cards-grid" id="committee-cards">
-                    <!-- Les cartes des membres du comité seront générées ici par JavaScript -->
-                </div>
-              </section>
+        <!-- FOOTER -->
+        <footer>
+            <div class="egypt-border" style="margin-bottom: 1.5rem;">
+                <div class="egypt-line"></div>
+                𓇳 𓂀 𓅓
+                <div class="egypt-line"></div>
+            </div>
+            <p>𓂀 Code Clash V2.0 &nbsp;·&nbsp; ACM ENISo &nbsp;·&nbsp; 2026 &nbsp;·&nbsp; Moon Knight Edition 𓂀</p>
+        </footer>
+
+        <script src="script.js"></script>
     </body>
 </html>
