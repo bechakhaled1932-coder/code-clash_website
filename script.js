@@ -57,13 +57,13 @@ setInterval(updateCountdown, 1000);
 // Bureau members
 const bureau = [
   { name: 'Dhia Elhack Nsibi',       role: 'Président',                      image: 'Images/Dhia.jpg' },
-  { name: 'Khaled Becha',             role: 'Responsable Formation',           image: 'Images/Khaled.jpg' },
-  { name: 'Faten Landolsi',           role: 'Secrétaire Générale',             image: 'Images/Faten.jpg' },
+  { name: 'Khaled Becha',             role: 'Responsable Formation',           image: 'Images/khaled.jpg' },
+  { name: 'Faten Landolsi',           role: 'Secrétaire Générale',             image: 'Images/faten.jpg' },
   { name: 'Mohamed Hedi Boussofara',  role: 'Trésorier',                       image: 'Images/Hedi.jpg' },
   { name: 'Mohamed Ali Jaziri',       role: 'Responsable Projet',              image: 'Images/Jaz.jpg' },
   { name: 'Mohamed Slim Issa',        role: 'Responsable Ressources Humaines', image: 'Images/Slayem.jpg' },
   { name: 'Mouadh Chagra',            role: 'Responsable Média',               emoji: '📣' },
-  { name: 'Marwa Khorcheni',          role: 'Responsable Qualité',             image: 'Images/Marwa.jpg' },
+  { name: 'Marwa Khorcheni',          role: 'Responsable Qualité',             image: 'Images/marwa.jpg' },
   { name: 'Ayoub Gaaloul',            role: 'Responsable Qualité',             image: 'Images/gaaloul.jpg' },
 ];
 
@@ -73,7 +73,7 @@ const committee = [
   { name: 'Anis Boubaker',            role: 'Responsable Jour-J',     image: 'Images/Anis.jpg' },
   { name: 'Imen Hammouda',            role: 'Responsable Presse',     image: 'Images/Imen.jpg' },
   { name: 'Mohamed Hedi Boussofara',  role: 'Trésorier',              image: 'Images/Hedi.jpg' },
-  { name: 'Zayneb Hcine',             role: 'Responsable Sponsoring', image: 'Images/Zayneb.jpg' },
+  { name: 'Zayneb Hcine',             role: 'Responsable Sponsoring', image: 'Images/zayneb.jpg' },
   { name: 'Ahmed Dhia BHM',           role: 'Responsable Logistique', image: 'Images/Bhm.jpg' },
 ];
 
