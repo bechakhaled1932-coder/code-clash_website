@@ -62,7 +62,7 @@ const bureau = [
   { name: 'Mohamed Hedi Boussofara',  role: 'Trésorier',                       image: 'Images/Hedi.jpg' },
   { name: 'Mohamed Ali Jaziri',       role: 'Responsable Projet',              image: 'Images/Jaz.jpg' },
   { name: 'Mohamed Slim Issa',        role: 'Responsable Ressources Humaines', image: 'Images/Slayem.jpg' },
-  { name: 'Mouadh Chagra',            role: 'Responsable Média',               emoji: '📣' },
+  { name: 'Mouadh Chagra',            role: 'Responsable Média',               image:'Images/mouadh.jpg' },
   { name: 'Marwa Khorcheni',          role: 'Responsable Qualité',             image: 'Images/marwa.jpg' },
   { name: 'Ayoub Gaaloul',            role: 'Responsable Qualité',             image: 'Images/gaaloul.jpg' },
 ];
