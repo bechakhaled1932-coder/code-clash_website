@@ -753,3 +753,90 @@ footer p {
   /* Tablette : 2 cartes visibles */
   .carousel-card { flex: 0 0 50%; }
 }
+
+/* ===== CONTACT ===== */
+#contact {
+    padding: 6rem 2rem;
+    background: linear-gradient(180deg, var(--dark), var(--dark2));
+    position: relative;
+    z-index: 5;
+    text-align: center;
+}
+
+.contact-grid {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 2.5rem 3rem;
+    background: linear-gradient(135deg, var(--dark3), var(--stone));
+    border: 1px solid rgba(123,94,167,0.2);
+    border-radius: 4px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    min-width: 200px;
+}
+
+.contact-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.contact-card:hover {
+    border-color: rgba(123,94,167,0.5);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(123,94,167,0.25);
+}
+
+.contact-card:hover::before { opacity: 1; }
+
+.contact-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid var(--primary-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-light);
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.contact-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.contact-card:hover .contact-icon {
+    color: var(--accent-bright);
+    border-color: var(--primary);
+}
+
+.contact-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+
+.contact-handle {
+    font-size: 0.85rem;
+    color: var(--primary-dim);
+    font-style: italic;
+}
