@@ -61,7 +61,7 @@ const committee = [
   { name: 'Anis Boubaker',           role: 'Responsable Jour-J',     image: 'Images/Anis.jpg' },
   { name: 'Imen Hammouda',           role: 'Responsable Presse',     image: 'Images/Imen.jpg' },
   { name: 'Mohamed Hedi Boussofara', role: 'Trésorier',              image: 'Images/Hedi.jpg' },
-  { name: 'Zayneb Hcine',            role: 'Responsable Sponsoring', image: 'Images/Zayneb.jpg' },
+  { name: 'Zayneb Hcine',            role: 'Responsable Sponsoring', image: 'Images/zayneb.jpg' },
   { name: 'Ahmed Dhia BHM',          role: 'Responsable Logistique', image: 'Images/Bhm.jpg' },
 ];
 
