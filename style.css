@@ -2,7 +2,7 @@
   /* Nouvelle palette inspirée du poster Moon Knight — violet nuit, blanc lunaire, bleu profond */
   --primary: #7b5ea7;
   --primary-light: #b89fd4;
-  --primary-dim: #4a3668;
+  --primary-dim: #c8b3e8;
   --accent: #c8b8e8;
   --accent-bright: #e8ddf8;
   --moon-white: #f0eeff;
@@ -123,13 +123,8 @@ nav {
   overflow: hidden;
 }
 
-/* ===== POSTER BG WRAP : couvre hero + countdown + about ===== */
-.poster-bg-wrap {
-  position: relative;
-}
-
-/* Le poster en background sur toute la hauteur du wrapper */
-.poster-bg-wrap::before {
+/* Poster en background du hero */
+#hero::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -137,32 +132,25 @@ nav {
   background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
-  background-attachment: fixed;
   z-index: 0;
-  opacity: 0.45;
+  opacity: 0.55;
 }
 
-/* Dégradé superposé pour la lisibilité */
-.poster-bg-wrap::after {
+/* Dégradé par-dessus le poster pour lisibilité du texte en bas */
+#hero::after {
   content: '';
   position: absolute;
   inset: 0;
-  background:
+  background: 
     linear-gradient(to bottom,
-      rgba(6,5,15,0.60) 0%,
-      rgba(6,5,15,0.10) 20%,
-      rgba(6,5,15,0.05) 50%,
-      rgba(6,5,15,0.20) 75%,
-      rgba(6,5,15,0.95) 100%
+      rgba(6,5,15,0.55) 0%,
+      rgba(6,5,15,0.15) 35%,
+      rgba(6,5,15,0.05) 55%,
+      rgba(6,5,15,0.7) 80%,
+      rgba(6,5,15,1) 100%
     );
   z-index: 1;
   pointer-events: none;
-}
-
-/* Tout le contenu interne au-dessus du bg */
-.poster-bg-wrap > * {
-  position: relative;
-  z-index: 2;
 }
 
 /* Particles au-dessus du bg mais sous le contenu */
@@ -204,10 +192,10 @@ nav {
 .hero-content {
   position: relative;
   z-index: 10;
-  text-align: left;          /* aligné à gauche comme l'image */
+  text-align: center;
+  margin-top: 0;
+  /* Positionné en bas du hero */
   margin-top: 52vh;
-  padding-left: 4vw;         /* respire sur le côté */
-  max-width: 60%;            /* évite que le texte parte trop loin à droite */
 }
 
 .eyebrow {
@@ -250,7 +238,7 @@ nav {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin: 1.5rem 0;
+  margin: 1.5rem auto;
   width: fit-content;
   opacity: 0;
   animation: fadeUp 0.8s ease forwards 0.7s;
@@ -328,7 +316,7 @@ nav {
   text-align: center;
   position: relative;
   z-index: 5;
-  background: transparent;
+  background: linear-gradient(180deg, var(--dark) 0%, var(--dark2) 100%);
 }
 
 .section-title {
@@ -764,36 +752,4 @@ footer p {
 @media (min-width: 901px) and (max-width: 1100px) {
   /* Tablette : 2 cartes visibles */
   .carousel-card { flex: 0 0 50%; }
-}
-
-/* ===== HIÉROGLYPHES TITRE HERO ===== */
-.hiero-title {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;   /* aligné à gauche comme l'image */
-  gap: 0.05em;
-  margin: 0.6rem 0 0 0;
-  padding-left: 0.1em;
-  opacity: 0;
-  animation: fadeUp 0.8s ease forwards 0.65s;
-  /* Pas de flex-direction column : tout sur une seule ligne */
-}
-
-/* On n'utilise plus .hiero-word ni .hiero-roman ni .hiero-sep */
-.hiero-word  { display: contents; }
-.hiero-roman { display: none; }
-.hiero-sep   { display: none; }
-
-/* Les hiéroglyphes — grande frise dorée sur une ligne */
-.hiero-glyphs {
-  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
-  letter-spacing: 0.08em;
-  /* Couleur dorée comme l'image */
-  background: linear-gradient(180deg, #f0d080 0%, #c9a84c 55%, #7a6228 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0 0 6px rgba(201,168,76,0.55));
-  line-height: 1;
-  font-style: normal;
 }
