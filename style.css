@@ -204,10 +204,10 @@ nav {
 .hero-content {
   position: relative;
   z-index: 10;
-  text-align: center;
-  margin-top: 0;
-  /* Positionné en bas du hero */
+  text-align: left;          /* aligné à gauche comme l'image */
   margin-top: 52vh;
+  padding-left: 4vw;         /* respire sur le côté */
+  max-width: 60%;            /* évite que le texte parte trop loin à droite */
 }
 
 .eyebrow {
@@ -250,7 +250,7 @@ nav {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin: 1.5rem auto;
+  margin: 1.5rem 0;
   width: fit-content;
   opacity: 0;
   animation: fadeUp 0.8s ease forwards 0.7s;
@@ -764,4 +764,36 @@ footer p {
 @media (min-width: 901px) and (max-width: 1100px) {
   /* Tablette : 2 cartes visibles */
   .carousel-card { flex: 0 0 50%; }
+}
+
+/* ===== HIÉROGLYPHES TITRE HERO ===== */
+.hiero-title {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;   /* aligné à gauche comme l'image */
+  gap: 0.05em;
+  margin: 0.6rem 0 0 0;
+  padding-left: 0.1em;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.65s;
+  /* Pas de flex-direction column : tout sur une seule ligne */
+}
+
+/* On n'utilise plus .hiero-word ni .hiero-roman ni .hiero-sep */
+.hiero-word  { display: contents; }
+.hiero-roman { display: none; }
+.hiero-sep   { display: none; }
+
+/* Les hiéroglyphes — grande frise dorée sur une ligne */
+.hiero-glyphs {
+  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  letter-spacing: 0.08em;
+  /* Couleur dorée comme l'image */
+  background: linear-gradient(180deg, #f0d080 0%, #c9a84c 55%, #7a6228 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 6px rgba(201,168,76,0.55));
+  line-height: 1;
+  font-style: normal;
 }
