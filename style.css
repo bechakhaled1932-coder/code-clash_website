@@ -1,8 +1,8 @@
 :root {
   /* Nouvelle palette inspirée du poster Moon Knight — violet nuit, blanc lunaire, bleu profond */
   --primary: #7b5ea7;
-  --primary-light: #dbc9ef;
-  --primary-dim: #cbbae5;
+  --primary-light: #b89fd4;
+  --primary-dim: #c8b3e8;
   --accent: #c8b8e8;
   --accent-bright: #e8ddf8;
   --moon-white: #f0eeff;
@@ -652,4 +652,104 @@ footer p {
   .hero-content { margin-top: 55vh; }
   .countdown-item { min-width: 100px; padding: 1.5rem; }
   .countdown-num { font-size: 2.5rem; }
+}
+
+/* ===== CAROUSEL ===== */
+
+/* Remplacer la grille par le carousel dans bureau et committee */
+#bureau .cards-grid,
+#committee .cards-grid {
+  display: block; /* on laisse le JS gérer la structure */
+}
+
+.carousel {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* Zone de défilement — masque ce qui déborde */
+.carousel-track-wrap {
+  flex: 1;
+  overflow: hidden;
+  /* Dégradé sur les bords pour un effet fondu élégant */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  mask-image:         linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+/* La track : toutes les cartes côte à côte */
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+/* Chaque carte occupe 1/3 de la track-wrap (VISIBLE_COUNT = 3) */
+.carousel-card {
+  flex: 0 0 calc(100% / 3);
+  min-width: 0;
+  padding: 0 0.6rem;
+  box-sizing: border-box;
+}
+
+/* Boutons fléchés */
+.carousel-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(123, 94, 167, 0.35);
+  background: rgba(19, 15, 34, 0.8);
+  color: var(--primary-light);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  backdrop-filter: blur(4px);
+}
+.carousel-btn:hover:not(:disabled) {
+  background: rgba(123, 94, 167, 0.25);
+  border-color: var(--primary);
+  transform: scale(1.1);
+}
+.carousel-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Dots de navigation */
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.8rem;
+}
+.carousel-dot {
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  border: none;
+  background: rgba(123, 94, 167, 0.25);
+  cursor: pointer;
+  transition: background 0.3s, width 0.3s;
+  padding: 0;
+}
+.carousel-dot.active {
+  background: var(--primary-light);
+  width: 44px;
+}
+
+/* ===== RESPONSIVE CAROUSEL ===== */
+@media (max-width: 900px) {
+  /* Mobile : 1 carte visible → chaque carte prend 100% */
+  .carousel-card { flex: 0 0 100%; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  /* Tablette : 2 cartes visibles */
+  .carousel-card { flex: 0 0 50%; }
 }
