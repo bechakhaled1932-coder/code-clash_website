@@ -906,3 +906,37 @@ footer {
     }
 }
 
+/* ===== NAV SOCIAL ===== */
+.nav-social {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.nav-social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(123,94,167,0.3);
+    border-radius: 50%;
+    color: var(--primary-dim);
+    text-decoration: none;
+    transition: color 0.25s, border-color 0.25s, transform 0.2s;
+}
+
+.nav-social-link:hover {
+    color: var(--accent-bright);
+    border-color: var(--primary);
+    transform: scale(1.1);
+}
+
+.nav-social-link svg {
+    width: 15px;
+    height: 15px;
+}
+
+@media (max-width: 700px) {
+    .nav-social { display: none; }
+}
