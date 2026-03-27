@@ -643,16 +643,7 @@ footer p {
   text-transform: uppercase;
 }
 
-/* ===== RESPONSIVE ===== */
-@media (max-width: 700px) {
-  .about-inner { grid-template-columns: 1fr; gap: 2rem; }
-  .about-glyph { position: static; }
-  nav { padding: 1rem 1.5rem; }
-  .nav-links { display: none; }
-  .hero-content { margin-top: 55vh; }
-  .countdown-item { min-width: 100px; padding: 1.5rem; }
-  .countdown-num { font-size: 2.5rem; }
-}
+
 
 /* ===== CAROUSEL ===== */
 
@@ -744,15 +735,6 @@ footer p {
   width: 44px;
 }
 
-/* ===== RESPONSIVE CAROUSEL ===== */
-@media (max-width: 900px) {
-  /* Mobile : 1 carte visible → chaque carte prend 100% */
-  .carousel-card { flex: 0 0 100%; }
-}
-@media (min-width: 901px) and (max-width: 1100px) {
-  /* Tablette : 2 cartes visibles */
-  .carousel-card { flex: 0 0 50%; }
-}
 
 /* ===== CONTACT ===== */
 /*#contact {
@@ -894,18 +876,6 @@ footer {
     text-transform: uppercase;
 }
 
-@media (max-width: 700px) {
-    .footer-social {
-        position: static;
-        flex-direction: row;
-        justify-content: center;
-        margin-top: 1.5rem;
-    }
-    .footer-inner {
-        flex-direction: column;
-    }
-}
-
 /* ===== NAV SOCIAL ===== */
 .nav-social {
     display: flex;
@@ -937,6 +907,56 @@ footer {
     height: 15px;
 }
 
+
+
+    /* ===== RESPONSIVE ===== */
 @media (max-width: 700px) {
-    .nav-social { display: none; }
+    .about-inner { 
+        grid-template-columns: 1fr; 
+        gap: 2rem; 
+    }
+    .about-glyph { 
+        position: static; 
+    }
+    nav { 
+        padding: 1rem 1.5rem; 
+    }
+    .nav-links { 
+        display: none; 
+    }
+    .hero-content { 
+        margin-top: 55vh; 
+    }
+    .countdown-item { 
+        min-width: 100px; 
+        padding: 1.5rem; 
+    }
+    .countdown-num { 
+        font-size: 2.5rem; 
+    }
+    
+    /* GARDEZ vos icônes sociales visibles */
+    .nav-social {
+        display: flex;
+        gap: 0.5rem;
+    }
+    .nav-social-link {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .footer-social {
+        position: static;
+        flex-direction: row;
+        justify-content: center;
+        margin-top: 1.5rem;
+    }
+    .footer-inner {
+        flex-direction: column;
+    }
+    
+    /* Carousel responsive */
+    .carousel-card { 
+        flex: 0 0 100%; 
+    }
 }
