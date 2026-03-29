@@ -247,10 +247,9 @@ const eventsData = [
             "Images/winter/image1.jpg",
             "Images/winter/image2.jpg",
             "Images/winter/image3.jpg",
-            "Images/winter/image4.jpg",
-            // Ajoutez autant d'images que vous voulez
+            "Images/winter/image4.jpg"
         ],
-        participants: null, // Mettez le nombre si vous l'avez
+        participants: null, // Mettez le nombre de participants si vous l'avez
         type: "Formation"
     }
 ];
@@ -347,7 +346,7 @@ function goToSlide(eventIndex, slideIndex) {
     dots[currentSlides[eventIndex]].classList.add('active');
 }
 
-// Appelez cette fonction
+// Appelez cette fonction au chargement
 document.addEventListener('DOMContentLoaded', () => {
     renderEvents();
 });
