@@ -236,7 +236,7 @@ function buildCarousel(data, wrapId) {
 
 buildCarousel(bureau,    'bureau-cards');
 buildCarousel(committee, 'committee-cards');
-
+/*
 // ========== DONNÉES DES ÉVÉNEMENTS ==========
 const eventsData = [
     {
@@ -349,4 +349,194 @@ function goToSlide(eventIndex, slideIndex) {
 // Appelez cette fonction au chargement
 document.addEventListener('DOMContentLoaded', () => {
     renderEvents();
+});
+*/
+
+// ========== DONNÉES DES ÉVÉNEMENTS ==========
+const eventsData = [
+    {
+        title: "Winter Camp",
+        date: "22 Octobre 2025",
+        description: "Un camp intensif de formation et de partage de connaissances organisé par ACM ENISo.",
+        images: [
+            "Images/winter/image1.jpg",
+            "Images/winter/image2.jpg",
+            "Images/winter/image3.jpg",
+            "Images/winter/image4.jpg"
+        ],
+        participants: null,
+        type: "compétition interne"
+    }
+];
+
+// ========== AFFICHAGE DES ÉVÉNEMENTS ==========
+function renderEvents() {
+    const grid = document.getElementById('events-grid');
+    if (!grid) return;
+    
+    grid.innerHTML = eventsData.map((event, index) => `
+        <div class="event-card">
+            <div class="event-image-slider" id="slider-${index}">
+                ${event.images.map((img, imgIndex) => `
+                    <img src="${img}" alt="${event.title}" 
+                         class="event-image ${imgIndex === 0 ? 'active' : ''}" 
+                         onclick="openImageModal(${index}, ${imgIndex})"
+                         onerror="this.src='Images/placeholder.jpg'">
+                `).join('')}
+                ${event.images.length > 1 ? `
+                    <div class="slider-nav">
+                        <button class="slider-btn prev" onclick="changeSlide(${index}, -1)">❮</button>
+                        <button class="slider-btn next" onclick="changeSlide(${index}, 1)">❯</button>
+                    </div>
+                    <div class="slider-dots">
+                        ${event.images.map((_, dotIndex) => `
+                            <span class="dot ${dotIndex === 0 ? 'active' : ''}" 
+                                  onclick="goToSlide(${index}, ${dotIndex})"></span>
+                        `).join('')}
+                    </div>
+                ` : ''}
+            </div>
+            <div class="event-content">
+                <span class="event-date">${event.date}</span>
+                <h3 class="event-title">${event.title}</h3>
+                <p class="event-description">${event.description}</p>
+                ${event.participants ? `
+                <div class="event-stats">
+                    <div class="event-stat">
+                        <span class="event-stat-icon">👥</span>
+                        <span>${event.participants} participants</span>
+                    </div>
+                    <div class="event-stat">
+                        <span class="event-stat-icon">🏆</span>
+                        <span>${event.type}</span>
+                    </div>
+                </div>
+                ` : `
+                <div class="event-stats">
+                    <div class="event-stat">
+                        <span class="event-stat-icon">🏆</span>
+                        <span>${event.type}</span>
+                    </div>
+                </div>
+                `}
+            </div>
+        </div>
+    `).join('');
+}
+
+// ========== SLIDER POUR LES IMAGES ==========
+let currentSlides = {};
+
+function changeSlide(eventIndex, direction) {
+    const slider = document.getElementById(`slider-${eventIndex}`);
+    const images = slider.querySelectorAll('.event-image');
+    const dots = slider.querySelectorAll('.dot');
+    
+    if (!currentSlides[eventIndex]) currentSlides[eventIndex] = 0;
+    
+    images[currentSlides[eventIndex]].classList.remove('active');
+    dots[currentSlides[eventIndex]].classList.remove('active');
+    
+    currentSlides[eventIndex] += direction;
+    
+    if (currentSlides[eventIndex] >= images.length) currentSlides[eventIndex] = 0;
+    if (currentSlides[eventIndex] < 0) currentSlides[eventIndex] = images.length - 1;
+    
+    images[currentSlides[eventIndex]].classList.add('active');
+    dots[currentSlides[eventIndex]].classList.add('active');
+}
+
+function goToSlide(eventIndex, slideIndex) {
+    const slider = document.getElementById(`slider-${eventIndex}`);
+    const images = slider.querySelectorAll('.event-image');
+    const dots = slider.querySelectorAll('.dot');
+    
+    if (!currentSlides[eventIndex]) currentSlides[eventIndex] = 0;
+    
+    images[currentSlides[eventIndex]].classList.remove('active');
+    dots[currentSlides[eventIndex]].classList.remove('active');
+    
+    currentSlides[eventIndex] = slideIndex;
+    
+    images[currentSlides[eventIndex]].classList.add('active');
+    dots[currentSlides[eventIndex]].classList.add('active');
+}
+
+// ========== MODAL IMAGE ZOOM ==========
+let currentModalEvent = 0;
+let currentModalImage = 0;
+
+function openImageModal(eventIndex, imageIndex) {
+    currentModalEvent = eventIndex;
+    currentModalImage = imageIndex;
+    
+    const event = eventsData[eventIndex];
+    const modal = document.getElementById('image-modal');
+    const modalImg = document.getElementById('modal-img');
+    const counter = document.getElementById('modal-counter');
+    
+    if (!modal) {
+        createModal();
+        openImageModal(eventIndex, imageIndex);
+        return;
+    }
+    
+    modalImg.src = event.images[imageIndex];
+    counter.textContent = `${imageIndex + 1} / ${event.images.length}`;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeImageModal() {
+    const modal = document.getElementById('image-modal');
+    modal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+}
+
+function changeModalImage(direction) {
+    const event = eventsData[currentModalEvent];
+    currentModalImage += direction;
+    
+    if (currentModalImage >= event.images.length) currentModalImage = 0;
+    if (currentModalImage < 0) currentModalImage = event.images.length - 1;
+    
+    const modalImg = document.getElementById('modal-img');
+    const counter = document.getElementById('modal-counter');
+    
+    modalImg.src = event.images[currentModalImage];
+    counter.textContent = `${currentModalImage + 1} / ${event.images.length}`;
+}
+
+function createModal() {
+    const modal = document.createElement('div');
+    modal.id = 'image-modal';
+    modal.className = 'image-modal';
+    modal.innerHTML = `
+        <button class="modal-nav prev" onclick="changeModalImage(-1)">❮</button>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeImageModal()">×</button>
+            <img id="modal-img" class="modal-image" alt="Image agrandie">
+            <div id="modal-counter" class="modal-counter"></div>
+        </div>
+        <button class="modal-nav next" onclick="changeModalImage(1)">❯</button>
+    `;
+    document.body.appendChild(modal);
+    
+    // Fermer avec Echap
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeImageModal();
+        if (e.key === 'ArrowLeft') changeModalImage(-1);
+        if (e.key === 'ArrowRight') changeModalImage(1);
+    });
+    
+    // Fermer en cliquant en dehors
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeImageModal();
+    });
+}
+
+// Appelez cette fonction au chargement
+document.addEventListener('DOMContentLoaded', () => {
+    renderEvents();
+    createModal();
 });
