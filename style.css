@@ -973,6 +973,10 @@ footer {
     max-width: 1200px;
     margin: 0 auto;
     text-align: center;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: var(--accent);
+    margin-bottom: 0.5rem;
 }
 
 .events-intro {
