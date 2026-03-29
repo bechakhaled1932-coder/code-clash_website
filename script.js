@@ -236,3 +236,118 @@ function buildCarousel(data, wrapId) {
 
 buildCarousel(bureau,    'bureau-cards');
 buildCarousel(committee, 'committee-cards');
+
+// ========== DONNÉES DES ÉVÉNEMENTS ==========
+const eventsData = [
+    {
+        title: "Winter Camp",
+        date: "22 Octobre 2025",
+        description: "Un camp intensif de formation et de partage de connaissances organisé par ACM ENISo.",
+        images: [
+            "Images/winter/image1.jpg",
+            "Images/winter/image2.jpg",
+            "Images/winter/image3.jpg",
+            "Images/winter/image4.jpg",
+            // Ajoutez autant d'images que vous voulez
+        ],
+        participants: null, // Mettez le nombre si vous l'avez
+        type: "Formation"
+    }
+];
+
+// ========== AFFICHAGE DES ÉVÉNEMENTS ==========
+function renderEvents() {
+    const grid = document.getElementById('events-grid');
+    if (!grid) return;
+    
+    grid.innerHTML = eventsData.map((event, index) => `
+        <div class="event-card">
+            <div class="event-image-slider" id="slider-${index}">
+                ${event.images.map((img, imgIndex) => `
+                    <img src="${img}" alt="${event.title}" 
+                         class="event-image ${imgIndex === 0 ? 'active' : ''}" 
+                         onerror="this.src='Images/placeholder.jpg'">
+                `).join('')}
+                ${event.images.length > 1 ? `
+                    <div class="slider-nav">
+                        <button class="slider-btn prev" onclick="changeSlide(${index}, -1)">❮</button>
+                        <button class="slider-btn next" onclick="changeSlide(${index}, 1)">❯</button>
+                    </div>
+                    <div class="slider-dots">
+                        ${event.images.map((_, dotIndex) => `
+                            <span class="dot ${dotIndex === 0 ? 'active' : ''}" 
+                                  onclick="goToSlide(${index}, ${dotIndex})"></span>
+                        `).join('')}
+                    </div>
+                ` : ''}
+            </div>
+            <div class="event-content">
+                <span class="event-date">${event.date}</span>
+                <h3 class="event-title">${event.title}</h3>
+                <p class="event-description">${event.description}</p>
+                ${event.participants ? `
+                <div class="event-stats">
+                    <div class="event-stat">
+                        <span class="event-stat-icon">👥</span>
+                        <span>${event.participants} participants</span>
+                    </div>
+                    <div class="event-stat">
+                        <span class="event-stat-icon">🏆</span>
+                        <span>${event.type}</span>
+                    </div>
+                </div>
+                ` : `
+                <div class="event-stats">
+                    <div class="event-stat">
+                        <span class="event-stat-icon">🏆</span>
+                        <span>${event.type}</span>
+                    </div>
+                </div>
+                `}
+            </div>
+        </div>
+    `).join('');
+}
+
+// Slider pour les images
+let currentSlides = {};
+
+function changeSlide(eventIndex, direction) {
+    const slider = document.getElementById(`slider-${eventIndex}`);
+    const images = slider.querySelectorAll('.event-image');
+    const dots = slider.querySelectorAll('.dot');
+    
+    if (!currentSlides[eventIndex]) currentSlides[eventIndex] = 0;
+    
+    images[currentSlides[eventIndex]].classList.remove('active');
+    dots[currentSlides[eventIndex]].classList.remove('active');
+    
+    currentSlides[eventIndex] += direction;
+    
+    if (currentSlides[eventIndex] >= images.length) currentSlides[eventIndex] = 0;
+    if (currentSlides[eventIndex] < 0) currentSlides[eventIndex] = images.length - 1;
+    
+    images[currentSlides[eventIndex]].classList.add('active');
+    dots[currentSlides[eventIndex]].classList.add('active');
+}
+
+function goToSlide(eventIndex, slideIndex) {
+    const slider = document.getElementById(`slider-${eventIndex}`);
+    const images = slider.querySelectorAll('.event-image');
+    const dots = slider.querySelectorAll('.dot');
+    
+    if (!currentSlides[eventIndex]) currentSlides[eventIndex] = 0;
+    
+    images[currentSlides[eventIndex]].classList.remove('active');
+    dots[currentSlides[eventIndex]].classList.remove('active');
+    
+    currentSlides[eventIndex] = slideIndex;
+    
+    images[currentSlides[eventIndex]].classList.add('active');
+    dots[currentSlides[eventIndex]].classList.add('active');
+}
+
+// Appelez cette fonction
+document.addEventListener('DOMContentLoaded', () => {
+    renderEvents();
+});
