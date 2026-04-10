@@ -1333,3 +1333,106 @@ footer {
         font-size: 0.9rem;
     }
 }
+
+
+
+/* === logo code clash + bouton inscription === */
+/* Nav modifications */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-logo {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 2px solid var(--gold);
+    padding: 4px;
+    background: rgba(123, 94, 167, 0.1);
+    transition: all 0.3s ease;
+}
+
+.nav-logo:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(123, 94, 167, 0.5);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.btn-inscription {
+    padding: 0.7rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--text);
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 2px solid var(--gold);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-inscription::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-inscription:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-inscription:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(123, 94, 167, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .nav-logo {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .btn-inscription {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .nav-left {
+        gap: 0.5rem;
+    }
+    
+    .nav-brand {
+        font-size: 1rem;
+    }
+    
+    .btn-inscription {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+}
