@@ -366,6 +366,19 @@ const eventsData = [
         ],
         participants: null,
         type: "compétition interne"
+    },
+
+    {
+        title:"Nuit de l'info 2025",
+        date:"4 décembre 2025",
+        description:"Un marathon de programmation de 24 heures où les étudiants forment des équipes pour résoudre des défis techniques et créatifs.",
+        images:[
+            "Images/nuit de l'info/Image1.png",
+            "Images/nuit de l'info/Image2.png",
+            "Images/nuit de l'info/Image3.png",
+            "Images/nuit de l'info/Image4.png"
+        ],
+        type:"Hackathon"
     }
 ];
 
