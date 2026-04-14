@@ -57,7 +57,7 @@ const bureau = [
 
 const committee = [
   { name: 'Mohamed Slim Issa',       role: 'Coordinateur',           image: 'Images/Slim.jpg' },
-  { name: 'Issra Mrabet',            role: 'Responsable Média',      image: 'Images/issra.jpg' },
+  { name: 'Chiheb Chiboub',            role: 'Responsable Média',      image: 'Images/Chiheb.jpg' },
   { name: 'Anis Boubaker',           role: 'Responsable Jour-J',     image: 'Images/Anis.jpg' },
   { name: 'Imen Hammouda',           role: 'Responsable Presse',     image: 'Images/Imen.jpg' },
   { name: 'Mohamed Hedi Boussofara', role: 'Trésorier',              image: 'Images/Hedi.jpg' },
