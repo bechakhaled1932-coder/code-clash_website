@@ -28,7 +28,7 @@ for (let i = 0; i < 30; i++) {
 
 // ===== COUNTDOWN =====
 function updateCountdown() {
-  const target = new Date('2026-04-19T09:00:00');
+  const target = new Date('2026-04-26T09:00:00');
   const diff = target - new Date();
   if (diff <= 0) {
     ['days','hours','minutes','seconds'].forEach(id => document.getElementById(id).textContent = '00');
